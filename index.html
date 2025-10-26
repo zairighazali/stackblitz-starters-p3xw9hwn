@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css" />
+  
+  <title>Mula Quiz</title>
+  <script>
+    
+    function startQuiz() {
+      const nama = document.getElementById("nama").value.trim();
+      const umur = document.getElementById("umur").value.trim();
+      if (nama === "" || umur === "") {
+        alert("Sila isi nama dan umur!");
+        return;
+      }
+      localStorage.setItem("nama", nama);
+      localStorage.setItem("umur", umur);
+      localStorage.setItem("masaMula", Date.now()); // untuk timer
+      window.location.href = "soalan1.html";
+      localStorage.removeItem("quizStartTime");
+    }
+  </script>
+</head>
+<body>
+  <h2>Masukkan Maklumat Anda</h2>
+  <label>Nama: <input type="text" id="nama" autocomplete="off"></label><br>
+  <label>Umur: <input type="number" id="umur" autocomplete="off"></label><br><br>
+  <button onclick="startQuiz()">Mula Quiz</button>
+  <br/>
+  <img src="goodluck.gif" width="150"
+</body>
+</html>

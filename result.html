@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css" />
+  <title>Keputusan</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("PUBLIC_KEY_KAU_DI_SINI"); // ganti dengan public key
+    })();
+
+    window.onload = function() {
+      const nama = localStorage.getItem("nama");
+      const umur = localStorage.getItem("umur");
+      const masaMula = localStorage.getItem("masaMula");
+      const totalMasa = Math.floor((Date.now() - masaMula) / 1000);
+
+      document.getElementById("result").innerText = 
+        `Nama: ${nama}\nUmur: ${umur}\nMasa menjawab: ${totalMasa} saat`;
+
+      // Simpan untuk hantar email
+      localStorage.setItem("totalMasa", totalMasa);
+    }
+
+    function hantarEmail() {
+      const data = {
+        nama: localStorage.getItem("nama"),
+        umur: localStorage.getItem("umur"),
+        masa: localStorage.getItem("totalMasa") + " saat"
+      };
+
+      emailjs.send("SERVICE_ID_KAU", "TEMPLATE_ID_KAU", data)
+        .then(function() {
+          alert("✅ Result berjaya dihantar!");
+        }, function(error) {
+          alert("❌ Gagal hantar: " + JSON.stringify(error));
+        });
+    }
+  </script>
+</head>
+<body>
+  <h2>Keputusan Anda</h2>
+  <pre id="result"></pre>
+  <button onclick="hantarEmail()">Hantar Result ke Admin</button>
+  //Button atas ni underconstrustion =P
+
+  <img src="result.gif" alt="" width="150">
+
+
+
+</body>
+</html>
